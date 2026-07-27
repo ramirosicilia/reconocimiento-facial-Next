@@ -66,7 +66,7 @@ useEffect(() => {
 
         try {
 
-            await faceapi.nets.tinyFaceDetector.loadFromUri("/models");
+             await faceapi.nets.ssdMobilenetv1.loadFromUri("/models");
 
             await faceapi.nets.faceLandmark68Net.loadFromUri("/models");
 
@@ -157,14 +157,13 @@ const registrarRostro = async () => {
     console.log("Video ancho:", videoRef.current.videoWidth);
     console.log("Video alto:", videoRef.current.videoHeight);
 
-    const deteccion = await faceapi
-        .detectSingleFace(
-            videoRef.current,
-            new faceapi.TinyFaceDetectorOptions({
-                inputSize: 512,
-                scoreThreshold: 0.2
-            })
-        )
+   const deteccion = await faceapi
+    .detectSingleFace(
+        videoRef.current,
+        new faceapi.SsdMobilenetv1Options({
+            minConfidence: 0.3
+        })
+    )
         .withFaceLandmarks()
         .withFaceDescriptor();
 
