@@ -1,70 +1,81 @@
-/* ===========================
-   DESKTOP GRANDE
-=========================== */
-
 .container_login{
+
     height: 100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+
+
 }
 
+.label{
+    color: aliceblue;
+    font-size: 14px;
+}
 
 .login{
-    width:27.5%;
+    width: 27.5%;
     height:70vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 45%,#60A5FA 100%);
-    border-radius:20px;
-    border:2px solid #fff;
-    gap:2rem;
-    padding:2rem 1rem;
-}
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 45%, #60A5FA 100%);
+   border-radius: 20px;
+   border: 2px solid #ffff;
+   gap: 2rem;
+   padding: 2rem 1rem;
 
+}
 
 .input{
-    border:1px solid #000;
-    border-radius:20px;
-    padding:6px 60px;
-    text-align:center;
+    border: 1px solid #000;
+    border-radius: 20px;
+    padding: 6px 60px;
+    text-align: center;
 }
 
+.enviar{
+    padding: 8px 60px; 
+    border: none;
+    border-radius: 20px;
+    background-color: #0A0A0A ;
+    margin-top: 1.5rem;
+    color: aliceblue;
+}
 
+.logueado{
+    color: #000;
+    text-decoration: none;
+    align-self: self-start;
+    font-size: 13.5px;
+    letter-spacing: 1px;
+    margin-top: 3rem;
+    color: aliceblue;
+} 
 
 /* ===========================
    1200px
-   NOTEBOOKS / TABLETS GRANDES
 =========================== */
 
 @media(max-width:1200px){
 
 .login{
-
     width:40%;
-    height:75vh;
-
 }
 
 
 .input{
-
-    width:70%;
-    padding:8px 20px;
-
+    width:250px;
+    padding:8px 15px;
 }
 
 
 .enviar{
-
-    width:50%;
+    width:180px;
     padding:10px;
-
 }
-
 
 }
 
@@ -72,17 +83,9 @@
 
 /* ===========================
    992px
-   TABLETS
 =========================== */
 
 @media(max-width:992px){
-
-
-.container_login{
-
-    padding:1rem;
-
-}
 
 
 .login{
@@ -90,32 +93,23 @@
     width:55%;
     height:auto;
     min-height:75vh;
-    padding:2rem;
-
-}
-
-
-.label{
-
-    font-size:15px;
 
 }
 
 
 .input{
 
-    width:80%;
+    width:260px;
     padding:10px;
-}
 
+}
 
 
 .enviar{
 
-    width:60%;
+    width:200px;
 
 }
-
 
 
 }
@@ -124,7 +118,6 @@
 
 /* ===========================
    768px
-   TABLETS PEQUEÑAS
 =========================== */
 
 @media(max-width:768px){
@@ -132,23 +125,21 @@
 
 .login{
 
-    width:75%;
-    min-height:80vh;
+    width:70%;
 
 }
 
 
 .input{
 
-    width:85%;
-    padding:10px 5px;
+    width:260px;
 
 }
 
 
 .enviar{
 
-    width:70%;
+    width:200px;
 
 }
 
@@ -156,10 +147,8 @@
 .logueado{
 
     align-self:center;
-    margin-top:1rem;
 
 }
-
 
 
 }
@@ -168,7 +157,6 @@
 
 /* ===========================
    576px
-   CELULARES GRANDES
 =========================== */
 
 @media(max-width:576px){
@@ -176,54 +164,31 @@
 
 .container_login{
 
-    min-height:100vh;
-    height:auto;
+    padding:10px;
 
 }
-
 
 
 .login{
 
     width:90%;
     min-height:85vh;
-    border-radius:15px;
-    gap:1.4rem;
-    padding:1.5rem 1rem;
+    padding:1.5rem;
 
 }
-
-
-
-.label{
-
-    font-size:14px;
-
-}
-
 
 
 .input{
 
-    width:90%;
-    padding:10px 0;
+    width:240px;
+    padding:10px 5px;
 
 }
-
 
 
 .enviar{
 
-    width:80%;
-    padding:10px;
-
-}
-
-
-.logueado{
-
-    font-size:13px;
-    margin-top:1rem;
+    width:190px;
 
 }
 
@@ -236,14 +201,12 @@ video{
 }
 
 
-
 }
 
 
 
 /* ===========================
    400px
-   CELULARES CHICOS
 =========================== */
 
 @media(max-width:400px){
@@ -252,27 +215,24 @@ video{
 .login{
 
     width:95%;
-    padding:1rem;
+    gap:1.2rem;
 
 }
 
 
-
 .input{
 
-    width:95%;
+    width:210px;
     font-size:13px;
 
 }
 
 
-
 .enviar{
 
-    width:90%;
+    width:170px;
 
 }
-
 
 
 video{
@@ -287,7 +247,6 @@ video{
     font-size:13px;
 
 }
-
 
 
 }
