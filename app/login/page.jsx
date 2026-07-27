@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "../css/login.module.css";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import LoginUser from "../action/LoginUser";
 import { useEffect, useRef, useState } from "react";
@@ -24,17 +25,23 @@ export default function Login() {
     const [cargando, setCargando] = useState(false);
 
     const videoRef = useRef(null);
+    const router = useRouter();
 
     //==========================
     // RESPUESTA DEL BACKEND
     //==========================
    useEffect(() => {
 
+
     if(state.success){
 
         alert(
             `Bienvenido ${state.values.usuario}`
         );
+
+
+        router.push("https://www.youtube.com");
+
 
     }
 
@@ -48,7 +55,7 @@ export default function Login() {
     }
 
 
-},[state]);
+},[state, router]);
     //==========================
     // CARGAR MODELOS
     //==========================
