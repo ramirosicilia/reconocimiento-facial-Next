@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useActionState } from "react";
 import * as faceapi from "face-api.js";
 
+
 export default function Login() {
     const initialState = {
         success: null,
@@ -24,8 +25,10 @@ export default function Login() {
     const [modelosCargados, setModelosCargados] = useState(false);
     const [cargando, setCargando] = useState(false);
 
+
     const videoRef = useRef(null);
     const router = useRouter();
+    const audioRef = useRef(null);
 
     //==========================
     // RESPUESTA DEL BACKEND
@@ -48,11 +51,14 @@ export default function Login() {
 
     if(state.error?.general){
 
-        alert(
-            state.error.general
-        );
-
+    if(state.reproducirAudio && audioRef.current){
+        audioRef.current.currentTime = 0;
+        audioRef.current.play();
     }
+
+    alert(state.error.general);
+
+}
 
 
 },[state, router]);
@@ -204,6 +210,10 @@ export default function Login() {
                         width={320}
                         height={240}
                     />
+
+                    <audio ref={audioRef}>
+                  <source src="/audio/audio-acceso-denegado.ogg" type="audio/mpeg" />
+                    </audio>
 
                     <button type="button" onClick={registrarRostro}>
                         Registrar rostro

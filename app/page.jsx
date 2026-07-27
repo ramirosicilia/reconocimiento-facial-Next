@@ -23,6 +23,7 @@ export default function Home() {
   }) 
 
   const videoRef = useRef(null);
+  
 
 const [descriptor, setDescriptor] = useState("");
 

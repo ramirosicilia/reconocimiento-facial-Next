@@ -266,14 +266,16 @@ values:{}
 
         return {
 
-            success:null,
-
-            error:{
-                general:"El rostro no coincide"
+            success: null,
+                
+            error: {
+                general: "El rostro no coincide"
             },
-
-            values:{}
-
+        
+            reproducirAudio: true,
+        
+            values: {}
+        
         };
 
 
