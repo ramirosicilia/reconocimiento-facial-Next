@@ -1,252 +1,230 @@
-.container_login{
+/* ===========================
+   BASE / RESET LOCAL
+=========================== */
 
-    height: 100vh;
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-
-
-}
-
-.label{
-    color: aliceblue;
-    font-size: 14px;
-}
-
-.login{
+.container_login {
+    box-sizing: border-box;
     width: 100%;
-    height:70vh;
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 45%, #60A5FA 100%);
-   border-radius: 20px;
-   border: 2px solid #ffff;
-   gap: 2rem;
-   padding: 2rem 1rem;
-
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(0.75rem, 3vw, 2rem);
 }
 
-.input{
+.container_login *,
+.container_login *::before,
+.container_login *::after {
+    box-sizing: border-box;
+}
+
+/* ===========================
+   TARJETA DE LOGIN
+=========================== */
+
+.login {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 45%, #60A5FA 100%);
+    border-radius: 20px;
+    border: 2px solid #fff;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ===========================
+   LABELS
+=========================== */
+
+.label {
+    color: aliceblue;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+    align-self: flex-start;
+    margin-bottom: -0.75rem;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+
+.input {
+    width: 100%;
+    max-width: 280px;
     border: 1px solid #000;
     border-radius: 20px;
-    padding: 6px 60px;
+    padding: 10px 20px;
     text-align: center;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    background-color: #fff;
 }
 
-.enviar{
-    padding: 8px 60px; 
+.input:focus {
+    outline: 2px solid #60A5FA;
+    outline-offset: 2px;
+}
+
+/* ===========================
+   VIDEO (rostro)
+=========================== */
+
+.login video {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #fff;
+}
+
+/* ===========================
+   BOTONES
+=========================== */
+
+.login button {
+    width: 100%;
+    max-width: 220px;
+    padding: 10px 20px;
     border: none;
     border-radius: 20px;
-    background-color: #0A0A0A ;
-    margin-top: 1.5rem;
-    color: aliceblue;
+    background-color: #fff;
+    color: #0F172A;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.logueado{
-    color: #000;
+.login button:hover {
+    opacity: 0.85;
+}
+
+.login button:active {
+    transform: scale(0.97);
+}
+
+.enviar {
+    width: 100%;
+    max-width: 220px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #0A0A0A;
+    color: aliceblue;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.enviar:hover {
+    opacity: 0.85;
+}
+
+.enviar:active {
+    transform: scale(0.97);
+}
+
+/* ===========================
+   LINK "VOLVER"
+=========================== */
+
+.logueado {
+    color: aliceblue;
     text-decoration: none;
-    align-self: self-start;
-    font-size: 13.5px;
+    align-self: center;
+    font-size: 0.85rem;
     letter-spacing: 1px;
-    margin-top: 3rem;
-    color: aliceblue;
-} 
+    margin-top: 1rem;
+}
+
+.logueado:hover {
+    text-decoration: underline;
+}
 
 /* ===========================
-   1200px
+   RESPONSIVE
+   (mobile-first, breakpoints suaves)
 =========================== */
 
-@media(max-width:1200px){
-
-.login{
-    width:100%;
+/* Tablets / pantallas medianas */
+@media (max-width: 992px) {
+    .login {
+        max-width: 380px;
+    }
 }
 
+/* Tablets chicas / móviles grandes */
+@media (max-width: 768px) {
+    .login {
+        max-width: 340px;
+        border-radius: 16px;
+    }
 
-.input{
-    width:250px;
-    padding:8px 15px;
+    .input,
+    .login video,
+    .login button,
+    .enviar {
+        max-width: 250px;
+    }
 }
 
+/* Móviles */
+@media (max-width: 576px) {
+    .container_login {
+        padding: 0.75rem;
+    }
 
-.enviar{
-    width:180px;
-    padding:10px;
+    .login {
+        width: 100%;
+        max-width: 320px;
+        border-radius: 14px;
+        gap: 1.2rem;
+    }
+
+    .input,
+    .login video,
+    .login button,
+    .enviar {
+        max-width: 220px;
+    }
 }
 
+/* Móviles muy chicos */
+@media (max-width: 400px) {
+    .login {
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+        gap: 1rem;
+    }
+
+    .input,
+    .login video,
+    .login button,
+    .enviar {
+        max-width: 100%;
+    }
+
+    .label {
+        font-size: 0.8rem;
+    }
 }
 
-
-
-/* ===========================
-   992px
-=========================== */
-
-@media(max-width:992px){
-
-
-.login{
-
-    width:100%;
-    height:auto;
-    min-height:75vh;
-
-}
-
-
-.input{
-
-    width:260px;
-    padding:10px;
-
-}
-
-
-.enviar{
-
-    width:200px;
-
-}
-
-
-}
-
-
-
-/* ===========================
-   768px
-=========================== */
-
-@media(max-width:768px){
-
-
-.login{
-
-    width:70%;
-
-}
-
-
-.input{
-
-    width:260px;
-
-}
-
-
-.enviar{
-
-    width:200px;
-
-}
-
-
-.logueado{
-
-    align-self:center;
-
-}
-
-
-}
-
-
-
-/* ===========================
-   576px
-=========================== */
-
-@media(max-width:576px){
-
-
-.container_login{
-
-    padding:10px;
-
-}
-
-
-.login{
-
-    width:90%;
-    min-height:85vh;
-    padding:1.5rem;
-
-}
-
-
-.input{
-
-    width:240px;
-    padding:10px 5px;
-
-}
-
-
-.enviar{
-
-    width:190px;
-
-}
-
-
-video{
-
-    width:260px;
-    height:auto;
-
-}
-
-
-}
-
-
-
-/* ===========================
-   400px
-=========================== */
-
-@media(max-width:400px){
-
-
-.login{
-
-    width:95%;
-    gap:1.2rem;
-
-}
-
-
-.input{
-
-    width:210px;
-    font-size:13px;
-
-}
-
-
-.enviar{
-
-    width:170px;
-
-}
-
-
-video{
-
-    width:220px;
-
-}
-
-
-.label{
-
-    font-size:13px;
-
-}
-
-
+/* Pantallas muy grandes (desktops grandes / 4K) */
+@media (min-width: 1600px) {
+    .login {
+        max-width: 480px;
+    }
+
+    .input,
+    .login video,
+    .login button,
+    .enviar {
+        max-width: 320px;
+    }
 }
