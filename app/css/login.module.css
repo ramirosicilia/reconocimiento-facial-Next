@@ -59,7 +59,7 @@
 @media (max-width: 1024px){
     .login{
         width: 45%;
-        height: 65vh;
+        height: auto;
     }
 
     .input{
@@ -77,7 +77,7 @@
 @media (max-width: 768px){
     .login{
         width: 60%;
-        height: 60vh;
+        height: auto;
         gap: 1.5rem;
         padding: 1.5rem 1rem;
     }
@@ -107,7 +107,7 @@
 @media (max-width: 480px){
     .login{
         width: 85%;
-        height: 55vh;
+        height: auto;
         border-radius: 15px;
         gap: 1.2rem;
         padding: 1.2rem 0.8rem;
@@ -135,7 +135,7 @@
 @media (max-width: 360px){
     .login{
         width: 92%;
-        height: 60vh;
+        height: auto;
         padding: 1rem 0.5rem;
     }
 
