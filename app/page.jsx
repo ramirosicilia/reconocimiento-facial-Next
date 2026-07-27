@@ -195,17 +195,16 @@ const registrarRostro = async () => {
 
   <div className={styles.container_form}>
 
-    <form action={(formData)=>{
+    <form action={FormAction}
+onSubmit={(e)=>{
 
 if(descriptor===""){
 
+e.preventDefault();
+
 alert("Primero debe registrar su rostro");
 
-return;
-
 }
-
-FormAction(formData);
 
 }}
 className={styles.formulario}>
