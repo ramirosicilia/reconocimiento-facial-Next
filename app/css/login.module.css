@@ -62,7 +62,7 @@
 @media(max-width:1200px){
 
 .login{
-    width:40%;
+    width:100%;
 }
 
 
@@ -90,7 +90,7 @@
 
 .login{
 
-    width:55%;
+    width:100%;
     height:auto;
     min-height:75vh;
 
