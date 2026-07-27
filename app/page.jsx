@@ -35,104 +35,160 @@ const [modelosCargados, setModelosCargados] = useState(false);
 }
 
 
-  const [state,FormAction]=useActionState(CreateUser,initialForm)
- 
-     console.log(formulario.usuario)
+  const [state, FormAction] = useActionState(CreateUser, initialForm);
 
-    
-     console.log("hola mundo")
+useEffect(() => {
 
-     useEffect(()=>{
+    if (state.success != null) {
 
-       if(state.success!=null){ 
-        
-     alert(`usuario ${state.values.usuario} ingresado correctamente`)
+        alert(`usuario ${state.values.usuario} ingresado correctamente`);
 
-    SetFormulario({ 
-    nombre:"",
-    usuario:"", 
-    email:"",
-    contrasena:"",
-    contrasena2:"",
+        SetFormulario({
+            nombre: "",
+            usuario: "",
+            email: "",
+            contrasena: "",
+            contrasena2: "",
+        });
 
-    }) 
+    }
+
+}, [state.success]);
 
 
-       }
-     },[state.success])
+//======================
+// CARGAR MODELOS
+//======================
+
+useEffect(() => {
+
+    async function cargarModelos() {
+
+        try {
+
+            await faceapi.nets.tinyFaceDetector.loadFromUri("/models");
+
+            await faceapi.nets.faceLandmark68Net.loadFromUri("/models");
+
+            await faceapi.nets.faceRecognitionNet.loadFromUri("/models");
+
+            console.log("✅ Modelos cargados");
+
+            setModelosCargados(true);
+
+        } catch (error) {
+
+            console.error("Error cargando modelos:", error);
+
+        }
+
+    }
+
+    cargarModelos();
+
+}, []);
 
 
-     useEffect(() => {
+//======================
+// INICIAR CAMARA
+//======================
 
-async function cargarModelos(){
+useEffect(() => {
 
-await faceapi.nets.tinyFaceDetector.loadFromUri("/models");
+    async function iniciarCamara() {
 
-await faceapi.nets.faceLandmark68Net.loadFromUri("/models");
+        try {
 
-await faceapi.nets.faceRecognitionNet.loadFromUri("/models");
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: "user"
+                }
+            });
 
-setModelosCargados(true);
+            if (videoRef.current) {
 
-}
+                videoRef.current.srcObject = stream;
 
-cargarModelos();
+                console.log("✅ Cámara iniciada");
 
-},[]);
+            }
 
-useEffect(()=>{
+        } catch (error) {
 
-async function iniciarCamara(){
+            console.error("Error cámara:", error);
 
-const stream=await navigator.mediaDevices.getUserMedia({
+            alert(error.message);
 
-video:true
+        }
 
-});
+    }
 
-if (videoRef.current) {
-    videoRef.current.srcObject = stream;
-}
+    if (modelosCargados) {
 
-}
+        iniciarCamara();
 
-if(modelosCargados){
+    }
 
-iniciarCamara();
+}, [modelosCargados]);
 
-}
 
-},[modelosCargados]);
-
+//======================
+// REGISTRAR ROSTRO
+//======================
 
 const registrarRostro = async () => {
 
-const deteccion = await faceapi
-.detectSingleFace(
-videoRef.current,
-new faceapi.TinyFaceDetectorOptions()
-)
-.withFaceLandmarks()
-.withFaceDescriptor();
+    if (!videoRef.current) {
 
-if(!deteccion){
+        alert("No existe el video.");
 
-alert("No se detectó ningún rostro");
+        return;
 
-return;
+    }
 
-}
+    if (videoRef.current.readyState !== 4) {
 
-const vector = JSON.stringify(
-Array.from(deteccion.descriptor)
-);
+        alert("Espere unos segundos a que cargue la cámara.");
 
-setDescriptor(vector);
+        return;
 
-alert("Rostro registrado correctamente");
+    }
 
-}
+    console.log("Video ancho:", videoRef.current.videoWidth);
+    console.log("Video alto:", videoRef.current.videoHeight);
 
+    const deteccion = await faceapi
+        .detectSingleFace(
+            videoRef.current,
+            new faceapi.TinyFaceDetectorOptions({
+                inputSize: 512,
+                scoreThreshold: 0.2
+            })
+        )
+        .withFaceLandmarks()
+        .withFaceDescriptor();
+
+    console.log("Detección:", deteccion);
+
+    if (!deteccion) {
+
+        alert("No se detectó ningún rostro");
+
+        return;
+
+    }
+
+    const vector = JSON.stringify(
+        Array.from(deteccion.descriptor)
+    );
+
+    setDescriptor(vector);
+
+    console.log("Descriptor generado");
+
+    alert("Rostro registrado correctamente");
+
+};
 
 
   return(
