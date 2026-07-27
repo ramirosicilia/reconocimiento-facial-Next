@@ -1,0 +1,226 @@
+"use client"
+import styles from "@/app/css/formulario.module.css"
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import { useActionState } from "react"
+import CreateUser from "@/app/action/CreateUser.jsx"
+import * as faceapi from "face-api.js";
+import { useRef } from "react";
+
+
+
+export default function Home() { 
+
+  const [formulario, SetFormulario]=useState({
+    nombre:"",
+    usuario:"", 
+    email:"",
+    contrasena:"",
+    contrasena2:"",
+
+
+
+  }) 
+
+  const videoRef = useRef(null);
+
+const [descriptor, setDescriptor] = useState("");
+
+const [modelosCargados, setModelosCargados] = useState(false);
+
+   let initialForm = {
+    success: null,
+    error: {},
+    values: {}
+}
+
+
+  const [state,FormAction]=useActionState(CreateUser,initialForm)
+ 
+     console.log(formulario.usuario)
+
+    
+     console.log("hola mundo")
+
+     useEffect(()=>{
+
+       if(state.success!=null){ 
+        
+     alert(`usuario ${state.values.usuario} ingresado correctamente`)
+
+    SetFormulario({ 
+    nombre:"",
+    usuario:"", 
+    email:"",
+    contrasena:"",
+    contrasena2:"",
+
+    }) 
+
+
+       }
+     },[state.success])
+
+
+     useEffect(() => {
+
+async function cargarModelos(){
+
+await faceapi.nets.tinyFaceDetector.loadFromUri("/models");
+
+await faceapi.nets.faceLandmark68Net.loadFromUri("/models");
+
+await faceapi.nets.faceRecognitionNet.loadFromUri("/models");
+
+setModelosCargados(true);
+
+}
+
+cargarModelos();
+
+},[]);
+
+useEffect(()=>{
+
+async function iniciarCamara(){
+
+const stream=await navigator.mediaDevices.getUserMedia({
+
+video:true
+
+});
+
+if (videoRef.current) {
+    videoRef.current.srcObject = stream;
+}
+
+}
+
+if(modelosCargados){
+
+iniciarCamara();
+
+}
+
+},[modelosCargados]);
+
+
+const registrarRostro = async () => {
+
+const deteccion = await faceapi
+.detectSingleFace(
+videoRef.current,
+new faceapi.TinyFaceDetectorOptions()
+)
+.withFaceLandmarks()
+.withFaceDescriptor();
+
+if(!deteccion){
+
+alert("No se detectó ningún rostro");
+
+return;
+
+}
+
+const vector = JSON.stringify(
+Array.from(deteccion.descriptor)
+);
+
+setDescriptor(vector);
+
+alert("Rostro registrado correctamente");
+
+}
+
+
+
+  return(
+  <> 
+
+  <div className={styles.container_form}>
+
+    <form action={(formData)=>{
+
+if(descriptor===""){
+
+alert("Primero debe registrar su rostro");
+
+return;
+
+}
+
+FormAction(formData);
+
+}}
+className={styles.formulario}>
+    
+    <label htmlFor="nombre" className={styles.label}>Ingrese su Nombre</label>
+    <input className={styles.input} type="text" name="nombre" onChange={(e)=>SetFormulario(prev=>({...prev,[e.target.name]:e.target.value}))} value={formulario.nombre} id="" placeholder="Ruben"/> 
+     {state.error.nombre && (
+          <p className={styles.errores}>{state.error.nombre}</p>
+        )}
+
+    <label htmlFor="apellido" className={styles.label}>Ingrese su usuario</label>
+    <input className={styles.input} type="text" name="usuario"  onChange={(e)=>SetFormulario(prev=>({...prev,[e.target.name]:e.target.value}))} value={formulario.usuario} placeholder="Rabado" id=""/>
+     {state.error.usuario && (
+          <p className={styles.errores}>{state.error.usuario}</p>
+        )}
+
+    <label htmlFor="email" className={styles.label}>Ingrese su email</label>
+    <input className={styles.input} type="email" name="email"  onChange={(e)=>SetFormulario(prev=>({...prev,[e.target.name]:e.target.value}))} value={formulario.email} id="" placeholder="rabado@gmail.com" />
+     {state.error.email && (
+          <p className={styles.errores}>{state.error.email}</p>
+        )}
+
+    <label htmlFor="contrasena" className={styles.label}>Ingrese su contraseña</label>
+    <input className={styles.input} type="password" name="contrasena"  onChange={(e)=>SetFormulario(prev=>({...prev,[e.target.name]:e.target.value}))} value={formulario.contrasena} id="" placeholder="*********" />
+     {state.error.nombre && (
+          <p className={styles.errores}>{state.error.contrasena}</p>
+        )}
+
+    <label htmlFor="contrasena-2" className={styles.label}>Reingrese su Nombre</label>
+    <input className={styles.input} type="password" name="contrasena2"  onChange={(e)=>SetFormulario(prev=>({...prev,[e.target.name]:e.target.value}))} value={formulario.contrasena2} id="" placeholder="*****" />
+     {state.error.nombre && (
+          <p className={styles.errores}>{state.error.contrasena2}</p>
+        )} 
+
+
+        <video
+          ref={videoRef}
+          autoPlay
+          playsInline
+          muted
+          width={320}
+          height={240}
+         />
+
+          <button
+          type="button"
+          onClick={registrarRostro}
+          >
+          Registrar rostro
+          </button> 
+
+          <input
+            type="hidden"
+            name="rostro_registrado"
+            value={descriptor}
+            />
+
+    <input className={styles.enviar} type="submit"  value="enviar" />
+
+     <Link href="/login"className={styles.logueado} >
+      🙂¡No estas Logueado!</Link>
+
+   </form>
+
+
+
+
+  </div>
+
+   
+  
+  </>)
+}

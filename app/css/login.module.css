@@ -1,0 +1,57 @@
+.container_login{
+
+
+    height: 100vh;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+
+
+}
+
+.label{
+    color: aliceblue;
+    font-size: 14px;
+}
+
+.login{
+    width: 27.5%;
+    height:70vh;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 45%, #60A5FA 100%);
+   border-radius: 20px;
+   border: 2px solid #ffff;
+   gap: 2rem;
+   padding: 2rem 1rem;
+
+}
+
+.input{
+    border: 1px solid #000;
+    border-radius: 20px;
+    padding: 6px 60px;
+    text-align: center;
+}
+
+.enviar{
+    padding: 8px 60px; 
+    border: none;
+    border-radius: 20px;
+    background-color: #0A0A0A ;
+    margin-top: 1.5rem;
+    color: aliceblue;
+}
+
+.logueado{
+    color: #000;
+    text-decoration: none;
+    align-self: self-start;
+    font-size: 13.5px;
+    letter-spacing: 1px;
+    margin-top: 3rem;
+    color: aliceblue;
+}

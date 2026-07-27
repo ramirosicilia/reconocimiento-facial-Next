@@ -1,0 +1,181 @@
+
+
+.container_form{
+
+  
+    min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+
+
+}
+
+.label{
+    color: aliceblue;
+    font-size: 14px;
+}
+
+.formulario{
+    max-width: 500px;
+    min-width: 320px;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 45%, #60A5FA 100%);
+   border-radius: 20px;
+   border: 2px solid #ffff;
+   gap: 1rem;
+   padding: 2rem 1rem;
+  
+
+
+}
+.formulario::after{
+  content: "";
+   max-height: 40rem;
+
+
+}
+
+
+.input{
+    width:90%;
+    padding:10px 15px;
+    border:1px solid #000;
+    border-radius:20px;
+    text-align:center;
+    box-sizing:border-box;
+} 
+
+
+
+.enviar{
+    padding: 8px 60px; 
+    border: none;
+    border-radius: 20px;
+    background-color: #0A0A0A ;
+    margin-top: 1.5rem;
+    color: aliceblue;
+}
+
+.logueado{
+    color: #000;
+    text-decoration: none;
+    align-self: self-start;
+    font-size: 13.5px;
+    letter-spacing: 1px;
+    margin-top: 1rem;
+    color: aliceblue;
+}
+
+.errores{
+    color: red;
+    max-height: 4px; /* reserva espacio */
+    font-size: 14px;
+    padding:0;
+}
+   
+.errores:empty{
+    visibility: hidden;
+} 
+
+@media (max-width:1200px){
+
+    .formulario{
+        width:40%;
+    }
+
+} 
+
+
+@media (max-width:992px){
+
+    .formulario{
+        width:55%;
+    }
+
+} 
+
+
+@media (max-width:768px){
+
+    .formulario{
+        width:70%;
+        padding:2rem;
+    }
+
+    .input{
+        width:90%;
+        padding:10px;
+        box-sizing:border-box;
+    }
+
+    .enviar{
+        width:90%;
+        padding:10px;
+    }
+
+} 
+
+
+@media (max-width:576px){
+
+    .container_form{
+        padding:20px 0;
+    }
+
+    .formulario{
+        width:90%;
+        padding:1.5rem 1rem;
+        gap:.8rem;
+    }
+
+    .label{
+        font-size:13px;
+    }
+
+    .input{
+        width:100%;
+        padding:10px;
+        font-size:14px;
+    }
+
+    .enviar{
+        width:100%;
+        padding:12px;
+        font-size:15px;
+    }
+
+    .logueado{
+        font-size:12px;
+    }
+
+    .errores{
+        font-size:12px;
+    }
+
+} 
+
+@media (max-width:400px){
+
+    .formulario{
+        width:95%;
+        padding:1rem;
+    }
+
+    .label{
+        font-size:12px;
+    }
+
+    .input{
+        font-size:13px;
+    }
+
+    .enviar{
+        font-size:14px;
+    }
+
+}
