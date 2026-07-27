@@ -6,6 +6,7 @@ import { useActionState } from "react"
 import CreateUser from "@/app/action/CreateUser.jsx"
 import * as faceapi from "face-api.js";
 import { useRef } from "react";
+import { useRouter } from "next/navigation";
 
 
 
@@ -23,6 +24,8 @@ export default function Home() {
   }) 
 
   const videoRef = useRef(null);
+const router = useRouter();
+
   
 
 const [descriptor, setDescriptor] = useState("");
@@ -52,9 +55,11 @@ useEffect(() => {
             contrasena2: "",
         });
 
+              router.push("/login");
+
     }
 
-}, [state.success]);
+}, [state.success],router);
 
 
 //======================
