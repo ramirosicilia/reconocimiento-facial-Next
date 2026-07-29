@@ -239,7 +239,7 @@ className={styles.formulario}>
           <p className={styles.errores}>{state.error.contrasena}</p>
         )}
 
-    <label htmlFor="contrasena-2" className={styles.label}>Reingrese su Nombre</label>
+    <label htmlFor="contrasena-2" className={styles.label}>Reingrese su contraseña</label>
     <input className={styles.input} type="password" name="contrasena2"  onChange={(e)=>SetFormulario(prev=>({...prev,[e.target.name]:e.target.value}))} value={formulario.contrasena2} id="" placeholder="*****" />
      {state.error.nombre && (
           <p className={styles.errores}>{state.error.contrasena2}</p>
